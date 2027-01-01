@@ -1,8 +1,11 @@
 is_mac=0; [[ "$OSTYPE" == "darwin"* ]] && is_mac=1
 
 export CLICOLOR=1
-export LC_ALL=en_US.UTF-8
+
 export LANG=en_US.UTF-8
+export LC_CTYPE=en_US.UTF-8
+export LC_ALL=en_US.UTF-8
+
 export EDITOR=nvim
 alias ls="ls --color=always"
 alias ll="ls -l --group-directories-first"
@@ -14,6 +17,10 @@ alias grep='grep --color -i'
 shopt -s histappend
 export HISTSIZE=100000
 export HISTFILESIZE=-1
+# ignoreboth: skip leading-space commands (for secrets) and back-to-back duplicates
+export HISTCONTROL=ignoreboth
+# noise-free Ctrl+R: these never get saved (patterns match the typed line)
+export HISTIGNORE='ll:llh:ls:cd:c:[bf]g:v:oc -r:git s'
 
 # Homebrew (Intel and M1)
 #
