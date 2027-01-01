@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# ~/bin/ask — one-shot prompt, prints only the answer
+set -euo pipefail
+
+command -v llm >/dev/null || { echo "ask: llm not found" >&2; exit 127; }
+
+if [ "$#" -gt 0 ]; then
+  prompt="$*"
+elif [ ! -t 0 ]; then
+  prompt="$(cat)"          # read prompt from stdin when piped
+else
+  echo "usage: ask <prompt>    (or: something | ask)" >&2
+  exit 64
+fi
+
+exec llm --hide-reasoning -t direct "$prompt"
